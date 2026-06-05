@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Certificado Digital</title>
+    <!-- Importamos Tailwind CSS para el diseño y la librería de códigos QR correcta -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body class="bg-gray-100 font-sans p-4 flex flex-col items-center min-h-screen">
+
+    <!-- Contenedor Principal (Estilo Tarjeta) -->
+    <div class="bg-white w-full max-w-xl rounded-lg shadow-md border border-gray-200 overflow-hidden">
+        
+        <!-- Encabezado -->
+        <div class="bg-emerald-700 text-white p-4 text-center">
+            <h1 class="text-sm font-bold tracking-wider uppercase">Sistema Educativo Nacional</h1>
+            <p class="text-xs text-emerald-100">Consulta de Certificado Digital</p>
+        </div>
+
+        <!-- Sección: Datos del Estudiante -->
+        <div class="p-4">
+            <h2 class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider mb-3">
+                Datos del estudiante
+            </h2>
+            <div class="grid grid-cols-3 gap-2 text-sm border-b pb-3">
+                <span class="text-gray-500 font-medium">Nombre:</span>
+                <span id="txt-nombre" class="col-span-2 text-gray-800 font-semibold">Cargando...</span>
+                
+                <span class="text-gray-500 font-medium">Matrícula:</span>
+                <span id="txt-matricula" class="col-span-2 text-gray-800">Cargando...</span>
+
+                <span class="text-gray-500 font-medium">RVOE:</span>
+                <span id="txt-rvoe" class="col-span-2 text-gray-800">Cargando...</span>
+
+                <span class="text-gray-500 font-medium">FOLIO:</span>
+                <span id="txt-folio-estudiante" class="col-span-2 text-gray-800">Cargando...</span>
+            </div>
+        </div>
+
+        <!-- Sección: Trayectoria Académica -->
+        <div class="p-4 pt-0">
+            <h2 class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider mb-3">
+                Trayectoria académica
+            </h2>
+            <div class="grid grid-cols-3 gap-2 text-sm">
+                <span class="text-gray-500 font-medium">Plan de estudios:</span>
+                <span id="txt-plan" class="col-span-2 text-gray-800">Cargando...</span>
+
+                <span class="text-gray-500 font-medium">Promedio:</span>
+                <span id="txt-promedio" class="col-span-2 text-gray-800 font-bold text-emerald-700">Cargando...</span>
+
+                <span class="text-gray-500 font-medium">Estatus:</span>
+                <span id="txt-estatus" class="col-span-2 text-emerald-600 font-semibold">Cargando...</span>
+
+                <span class="text-gray-500 font-medium">Folio:</span>
+                <span id="txt-folio" class="col-span-2 text-gray-600 text-xs break-all">Cargando...</span>
+            </div>
+        </div>
+
+        <!-- Footer de Validación -->
+        <div class="bg-gray-50 p-4 border-t border-gray-200 flex justify-between items-center text-xs text-gray-500">
+            <div>
+                <p>Fecha de consulta:</p>
+                <p id="txt-fecha" class="font-medium text-gray-700"></p>
+            </div>
+            <div class="flex items-center text-emerald-600 font-bold bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                Validación Exitosa
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección del Código QR generado automáticamente -->
+    <div class="mt-6 flex flex-col items-center bg-white p-4 rounded-lg shadow border border-gray-200">
+        <p class="text-xs text-gray-500 font-semibold mb-2 uppercase tracking-wide">Código QR de este enlace:</p>
+        <div id="contenedorQR"></div>
+    </div>
+
+    <!-- Lógica en JavaScript -->
+    <script>
+        // 1. Leer las variables dinámicas desde la URL (Parámetros GET)
+        const params = new URLSearchParams(window.location.search);
+
+        // 2. Insertar los datos en la página web
+        document.getElementById('txt-nombre').innerText = params.get('nombre') || "Jesus Varela Rosas";
+        document.getElementById('txt-matricula').innerText = params.get('matricula') || "1831SIPR000099";
+        document.getElementById('txt-rvoe').innerText = params.get('rvoe') || "20171359";
+        document.getElementById('txt-folio-estudiante').innerText = params.get('folio_estudiante') || "2347";
+        
+        document.getElementById('txt-plan').innerText = params.get('plan') || "Ingeniería en sistemas computacionales";
+        document.getElementById('txt-promedio').innerText = params.get('promedio') || "9.1";
+        document.getElementById('txt-estatus').innerText = params.get('estatus') || "Registrado Terminado";
+        document.getElementById('txt-folio').innerText = params.get('folio') || "800552b-c418-427c-88ae-e52f1b4a";
+
+        // 3. Poner la fecha y hora actual automáticamente
+        const ahora = new Date();
+        document.getElementById('txt-fecha').innerText = ahora.toLocaleString('es-MX');
+
+        // 4. Generar el código QR apuntando exactamente a ESTA página con sus datos actuales
+        new QRCode(document.getElementById("contenedorQR"), {
+            text: window.location.href,
+            width: 128,
+            height: 128,
+            colorDark : "#0f172a",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+    </script>
+</body>
+</html>
+
+
+
